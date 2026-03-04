@@ -1,0 +1,209 @@
+:root {
+  --glass: rgba(20, 28, 52, 0.58);
+  --border: rgba(255, 255, 255, 0.28);
+  --text: #f7f9ff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 20%, #3a76ff 0%, #2748a8 35%, #152047 100%);
+}
+
+.desktop {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 2rem;
+  padding-bottom: 7rem;
+  height: 100vh;
+}
+
+.widgets {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.widget,
+.window,
+.start-menu {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25);
+}
+
+.widget {
+  padding: 1rem;
+}
+
+.widget-title {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.widget-main {
+  margin: 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.widget-sub {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  min-height: 65vh;
+}
+
+.window-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.8rem 1rem;
+}
+
+.window-header p {
+  margin: 0 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+}
+
+.window-body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.2rem;
+  flex: 1;
+}
+
+aside,
+.folders {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.9rem;
+}
+
+button,
+input {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover,
+input:focus {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.taskbar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  width: min(95vw, 760px);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(17, 24, 44, 0.72);
+  backdrop-filter: blur(18px);
+}
+
+.taskbar button {
+  min-width: 44px;
+}
+
+.start {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.taskbar-right {
+  margin-left: auto;
+  display: flex;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.start-menu {
+  position: fixed;
+  left: 50%;
+  bottom: 5.8rem;
+  transform: translateX(-50%);
+  width: min(95vw, 520px);
+  padding: 1rem;
+}
+
+.start-menu input {
+  width: 100%;
+  margin-bottom: 0.9rem;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .desktop {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+
+  .window-body {
+    grid-template-columns: 1fr;
+  }
+}
