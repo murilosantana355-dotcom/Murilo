@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windows 11 - Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="desktop">
+      <section class="widgets" aria-label="Widgets">
+        <article class="widget weather">
+          <p class="widget-title">Clima</p>
+          <p class="widget-main">23°C</p>
+          <p class="widget-sub">Ensolarado · São Paulo</p>
+        </article>
+        <article class="widget calendar">
+          <p class="widget-title">Hoje</p>
+          <p class="widget-main">11</p>
+          <p class="widget-sub">Março 2026</p>
+        </article>
+      </section>
+
+      <section class="window" aria-label="Janela principal">
+        <header class="window-header">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <p>Explorador de Arquivos</p>
+        </header>
+        <div class="window-body">
+          <aside>
+            <h2>Acesso rápido</h2>
+            <ul>
+              <li>Área de Trabalho</li>
+              <li>Documentos</li>
+              <li>Downloads</li>
+              <li>Imagens</li>
+            </ul>
+          </aside>
+          <div class="folders">
+            <h2>Pastas</h2>
+            <div class="folder-grid">
+              <button type="button">Projetos</button>
+              <button type="button">Fotos</button>
+              <button type="button">Vídeos</button>
+              <button type="button">Música</button>
+              <button type="button">Backups</button>
+              <button type="button">Trabalho</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="taskbar" aria-label="Barra de tarefas">
+      <button class="start" id="startButton" type="button" aria-expanded="false">⊞</button>
+      <button type="button">🔎</button>
+      <button type="button">🗂️</button>
+      <button type="button">🌐</button>
+      <button type="button">💬</button>
+      <div class="taskbar-right">
+        <span>PTB2</span>
+        <span id="clock"></span>
+      </div>
+    </nav>
+
+    <section class="start-menu hidden" id="startMenu" aria-label="Menu iniciar">
+      <input type="search" placeholder="Digite para pesquisar" />
+      <div class="apps">
+        <button type="button">⚙️ Configurações</button>
+        <button type="button">🧮 Calculadora</button>
+        <button type="button">📧 E-mail</button>
+        <button type="button">📁 Explorador</button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
